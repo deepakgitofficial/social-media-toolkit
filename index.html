@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Tools - Social Media Toolkit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+                    <path d="M16 8L20 12L16 16L12 12L16 8Z" fill="white"/>
+                    <path d="M16 16L20 20L16 24L12 20L16 16Z" fill="white" opacity="0.7"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#667eea"/>
+                            <stop offset="100%" stop-color="#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Creator Tools</h1>
+            </div>
+            <p class="tagline">Your all-in-one social media toolkit</p>
+        </header>
+
+        <!-- Tool Navigation -->
+        <nav class="tool-nav">
+            <button class="tool-btn active" data-tool="thumbnail-resizer">
+                <span class="icon">🖼️</span>
+                YouTube Thumbnail
+            </button>
+            <button class="tool-btn" data-tool="caption-generator">
+                <span class="icon">✍️</span>
+                Caption Generator
+            </button>
+            <button class="tool-btn" data-tool="hashtag-generator">
+                <span class="icon">#</span>
+                Hashtag Generator
+            </button>
+            <button class="tool-btn" data-tool="youtube-tags">
+                <span class="icon">🏷️</span>
+                YouTube Tags
+            </button>
+            <!-- <button class="tool-btn" data-tool="facebook-formatter">
+                <span class="icon">📘</span>
+                Facebook Post
+            </button> -->
+            <button class="tool-btn" data-tool="reel-title">
+                <span class="icon">🎬</span>
+                Reel Title
+            </button>
+            <button class="tool-btn" data-tool="aspect-ratio">
+                <span class="icon">📐</span>
+                Aspect Ratio
+            </button>
+            <button class="tool-btn" data-tool="bio-link">
+                <span class="icon">🔗</span>
+                Bio Link Page
+            </button>
+        </nav>
+
+        <!-- Tools Content -->
+        <main class="tools-content">
+
+            <!-- YouTube Thumbnail Resizer -->
+            <div class="tool-container active" id="thumbnail-resizer">
+                <h2>YouTube Thumbnail Resizer</h2>
+                <p class="tool-description">Resize and optimize your images for YouTube thumbnails (1280x720)</p>
+
+                <div class="upload-area" id="thumbnail-upload">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <p>Click to upload or drag and drop</p>
+                    <span>PNG, JPG up to 10MB</span>
+                    <input type="file" id="thumbnail-input" accept="image/*" hidden>
+                </div>
+
+                <canvas id="thumbnail-canvas" style="display: none;"></canvas>
+
+                <div id="thumbnail-preview" class="preview-area" style="display: none;">
+                    <img id="thumbnail-preview-img" alt="Preview">
+                    <div class="preview-info">
+                        <p><strong>Original:</strong> <span id="original-dims"></span></p>
+                        <p><strong>Resized:</strong> 1280x720 (YouTube Standard)</p>
+                    </div>
+                    <button class="btn btn-primary" id="download-thumbnail">Download Thumbnail</button>
+                </div>
+            </div>
+
+            <!-- Instagram Caption Generator -->
+            <div class="tool-container" id="caption-generator">
+                <h2>Instagram Caption Generator</h2>
+                <p class="tool-description">Generate engaging captions for your Instagram posts</p>
+
+                <div class="form-group">
+                    <label>What's your post about?</label>
+                    <input type="text" id="caption-topic" placeholder="e.g., Morning coffee, Travel adventure, Product launch">
+                </div>
+
+                <div class="form-group">
+                    <label>Tone</label>
+                    <select id="caption-tone">
+                        <option value="casual">Casual & Friendly</option>
+                        <option value="professional">Professional</option>
+                        <option value="humorous">Humorous</option>
+                        <option value="inspirational">Inspirational</option>
+                        <option value="promotional">Promotional</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Include emojis?</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="caption-emojis" checked>
+                        <span>Yes, add relevant emojis</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" id="generate-caption">Generate Caption</button>
+
+                <div id="caption-output" class="output-area" style="display: none;">
+                    <div class="output-header">
+                        <h3>Generated Captions</h3>
+                        <button class="btn-copy" id="copy-caption">Copy</button>
+                    </div>
+                    <div id="caption-results"></div>
+                </div>
+            </div>
+
+            <!-- Hashtag Generator -->
+            <div class="tool-container" id="hashtag-generator">
+                <h2>Hashtag Generator</h2>
+                <p class="tool-description">Find the best hashtags for your content</p>
+
+                <div class="form-group">
+                    <label>Content Topic</label>
+                    <input type="text" id="hashtag-topic" placeholder="e.g., fitness, fashion, food, travel">
+                </div>
+
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select id="hashtag-platform">
+                        <option value="instagram">Instagram</option>
+                        <option value="twitter">Twitter/X</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="linkedin">LinkedIn</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of hashtags</label>
+                    <input type="range" id="hashtag-count" min="5" max="30" value="15" step="5">
+                    <span id="hashtag-count-value">15</span>
+                </div>
+
+                <button class="btn btn-primary" id="generate-hashtags">Generate Hashtags</button>
+
+                <div id="hashtag-output" class="output-area" style="display: none;">
+                    <div class="output-header">
+                        <h3>Your Hashtags</h3>
+                        <button class="btn-copy" id="copy-hashtags">Copy All</button>
+                    </div>
+                    <div id="hashtag-results"></div>
+                </div>
+            </div>
+
+            <!-- YouTube Tag Generator -->
+            <div class="tool-container" id="youtube-tags">
+                <h2>YouTube Tag Generator</h2>
+                <p class="tool-description">Generate optimized tags for your YouTube videos</p>
+
+                <div class="form-group">
+                    <label>Video Title</label>
+                    <input type="text" id="tag-title" placeholder="Enter your video title">
+                </div>
+
+                <div class="form-group">
+                    <label>Video Description (optional)</label>
+                    <textarea id="tag-description" rows="3" placeholder="Brief description of your video"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="tag-category">
+                        <option value="gaming">Gaming</option>
+                        <option value="education">Education</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="howto">How-to & Style</option>
+                        <option value="music">Music</option>
+                        <option value="tech">Technology</option>
+                        <option value="sports">Sports</option>
+                        <option value="vlog">Vlog</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="generate-tags">Generate Tags</button>
+
+                <div id="tag-output" class="output-area" style="display: none;">
+                    <div class="output-header">
+                        <h3>Generated Tags</h3>
+                        <button class="btn-copy" id="copy-tags">Copy All</button>
+                    </div>
+                    <div id="tag-results"></div>
+                </div>
+            </div>
+
+            <!-- Facebook Post Formatter -->
+            <div class="tool-container" id="facebook-formatter">
+                <h2>Facebook Post Formatter</h2>
+                <p class="tool-description">Format your Facebook posts with proper spacing and styling</p>
+
+                <div class="form-group">
+                    <label>Your Post Content</label>
+                    <textarea id="fb-content" rows="6" placeholder="Write your Facebook post here..."></textarea>
+                </div>
+
+                <div class="formatting-options">
+                    <h3>Formatting Options</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="fb-add-spacing" checked>
+                        <span>Add paragraph spacing</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="fb-add-emojis">
+                        <span>Add section emojis</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="fb-add-cta">
+                        <span>Add call-to-action</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" id="format-fb-post">Format Post</button>
+
+                <div id="fb-output" class="output-area" style="display: none;">
+                    <div class="output-header">
+                        <h3>Formatted Post</h3>
+                        <button class="btn-copy" id="copy-fb-post">Copy</button>
+                    </div>
+                    <div id="fb-results"></div>
+                </div>
+            </div>
+
+            <!-- Reel/Short Title Generator -->
+            <div class="tool-container" id="reel-title">
+                <h2>Reel/Short Title Generator</h2>
+                <p class="tool-description">Create catchy titles for Instagram Reels, YouTube Shorts, and TikTok</p>
+
+                <div class="form-group">
+                    <label>Video Topic</label>
+                    <input type="text" id="reel-topic" placeholder="e.g., quick recipe, life hack, transformation">
+                </div>
+
+                <div class="form-group">
+                    <label>Style</label>
+                    <select id="reel-style">
+                        <option value="catchy">Catchy & Clickable</option>
+                        <option value="question">Question-based</option>
+                        <option value="howto">How-to Format</option>
+                        <option value="listicle">Listicle Style</option>
+                        <option value="dramatic">Dramatic</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="generate-reel-title">Generate Titles</button>
+
+                <div id="reel-output" class="output-area" style="display: none;">
+                    <div class="output-header">
+                        <h3>Title Ideas</h3>
+                    </div>
+                    <div id="reel-results"></div>
+                </div>
+            </div>
+
+            <!-- Video Aspect Ratio Converter -->
+            <div class="tool-container" id="aspect-ratio">
+                <h2>Video Aspect Ratio Converter</h2>
+                <p class="tool-description">Calculate dimensions for different video aspect ratios</p>
+
+                <div class="ratio-grid">
+                    <div class="form-group">
+                        <label>Width (px)</label>
+                        <input type="number" id="ratio-width" placeholder="1920" value="1920">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Height (px)</label>
+                        <input type="number" id="ratio-height" placeholder="1080" value="1080">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Aspect Ratio</label>
+                    <select id="target-ratio">
+                        <option value="16:9">16:9 (YouTube, Landscape)</option>
+                        <option value="9:16">9:16 (Reels, Shorts, Stories)</option>
+                        <option value="1:1">1:1 (Instagram Square)</option>
+                        <option value="4:5">4:5 (Instagram Portrait)</option>
+                        <option value="4:3">4:3 (Classic TV)</option>
+                        <option value="21:9">21:9 (Ultrawide)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="calculate-ratio">Calculate Dimensions</button>
+
+                <div id="ratio-output" class="output-area" style="display: none;">
+                    <h3>Converted Dimensions</h3>
+                    <div id="ratio-results"></div>
+                </div>
+            </div>
+
+            <!-- Bio Link Page Generator -->
+            <div class="tool-container" id="bio-link">
+                <h2>Bio Link Page Generator</h2>
+                <p class="tool-description">Create a simple bio link page (like Linktree)</p>
+
+                <div class="form-group">
+                    <label>Your Name/Brand</label>
+                    <input type="text" id="bio-name" placeholder="@yourusername">
+                </div>
+
+                <div class="form-group">
+                    <label>Bio Description</label>
+                    <textarea id="bio-description" rows="2" placeholder="Short description about you"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Profile Color Theme</label>
+                    <select id="bio-theme">
+                        <option value="purple">Purple Gradient</option>
+                        <option value="blue">Blue Ocean</option>
+                        <option value="pink">Pink Sunset</option>
+                        <option value="green">Green Nature</option>
+                        <option value="dark">Dark Mode</option>
+                    </select>
+                </div>
+
+                <div class="links-section">
+                    <h3>Your Links</h3>
+                    <div id="bio-links-container">
+                        <div class="link-item">
+                            <input type="text" placeholder="Link Title" class="link-title">
+                            <input type="url" placeholder="https://..." class="link-url">
+                            <button class="btn-remove">✕</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="add-link">+ Add Link</button>
+                </div>
+
+                <button class="btn btn-primary" id="generate-bio-page">Generate Bio Page</button>
+
+                <div id="bio-output" class="output-area" style="display: none;">
+                    <div class="output-header">
+                        <h3>Your Bio Link Page</h3>
+                        <button class="btn-copy" id="download-bio-html">Download HTML</button>
+                    </div>
+                    <div id="bio-preview"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Creator Tools - Built for content creators by creators</p>
+            <p class="footer-links">
+                <a href="#thumbnail-resizer">Thumbnail</a> •
+                <a href="#caption-generator">Captions</a> •
+                <a href="#hashtag-generator">Hashtags</a> •
+                <a href="#youtube-tags">Tags</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
